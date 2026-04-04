@@ -34,6 +34,26 @@ set showmatch
 set matchtime=2
 set visualbell t_vb=            " 关闭响铃
 set scrolloff=7
+set signcolumn=yes              " 固定侧边栏，防止界面左右抖动
+
+if has('termguicolors')
+    set termguicolors           " 开启真彩色支持
+endif
+
+colorscheme desert              " 设置 desert 主题
+
+" --- 现代/高级设置 ---
+if has('patch-9.0.0640')
+    set smoothscroll            " 平滑滚动长行 (Vim 9.0+)
+endif
+
+set undofile                    " 开启持久化撤销
+set undodir=~/.vim/undo         " 统一存放撤销文件，不乱放
+set splitright                  " vsplit 向右开
+set splitbelow                  " split 向下开
+set virtualedit=block           " 视觉块模式下光标可以移动到无文字区域
+set diffopt+=vertical           " vimdiff 默认垂直对比
+set formatoptions-=cro          " 敲回车时不自动延续注释符号 (c: 自动换行 o: o/O 插入)
 
 " --- 搜索设置 ---
 set hlsearch
@@ -42,14 +62,25 @@ set ignorecase
 set smartcase
 
 " --- 缩进与排版 ---
+filetype plugin indent on
 set expandtab
 set smarttab
 set shiftwidth=4
 set tabstop=4
 set softtabstop=4
 set autoindent
-set smartindent
+" smartindent 在粘贴时容易导致错乱，建议由 filetype indent 代替
+" set smartindent
 set shiftround
+
+" --- 自动识别粘贴模式 (Bracketed Paste) ---
+" 确保在 Vim 9 中粘贴时不会出现阶梯式缩进
+if &term =~ "xterm" || &term =~ "screen" || &term =~ "tmux" || &term =~ "iterm"
+    let &t_BE = "\<Esc>[?2004h"
+    let &t_BD = "\<Esc>[?2004l"
+    let &t_PS = "\<Esc>[200~"
+    let &t_PE = "\<Esc>[201~"
+endif
 
 " --- 折叠设置 ---
 set foldenable
